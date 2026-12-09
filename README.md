@@ -33,7 +33,7 @@ Production assets and navigation use relative paths, so the output can be hosted
 ## Publish on GitHub Pages
 
 1. In the GitHub repository, open **Settings → Pages**.
-2. Select **Deploy from a branch**, choose `main` and `/docs`, then save.
+2. Select **Deploy from a branch**, choose `main` and `/` (root), then save. The root `index.html` forwards visitors to the built site in `docs/`.
 3. Build from the repository root:
 
    ```sh
