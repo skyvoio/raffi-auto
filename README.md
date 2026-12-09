@@ -2,7 +2,7 @@
 
 A static, mobile-friendly website for Raffi Auto Corp. – Automotive Collision Centre in Ajax, Ontario.
 
-The visual system pairs deep navy `#142D4B`, confident BMW-inspired blue `#0877C9`, cool pale-metal surfaces `#E9EEF3`, and crisp near-white `#F8FAFC`.
+The visual system uses obsidian `#0B1017`, carbon `#141C27`, a light canvas `#F8FAFC`, cobalt `#1D5FD1`, steel neutrals, and gold `#F2C21A`.
 
 ## Website
 
@@ -15,7 +15,7 @@ The website lives in `artifacts/raffi-auto/`. It has six real HTML entry points:
 - `feedback.html` — Customer feedback
 - `contact.html` — Contact and location
 
-The production website requires **no Node server, API, database, or Replit service**. Vite is a development/build tool only. Publish the contents of `artifacts/raffi-auto/dist/public/`, not the whole repository.
+The production website requires **no Node server, API, database, or Replit service**. Vite builds the static site directly into `docs/`, which is the GitHub Pages publishing folder.
 
 ## Preview and build
 
@@ -30,16 +30,20 @@ PORT=26109 BASE_PATH=/ pnpm --filter @workspace/raffi-auto run build
 
 Production assets and navigation use relative paths, so the output can be hosted at a domain root or a GitHub Pages repository subpath.
 
-## Push from Replit to GitHub
+## Publish on GitHub Pages
 
-1. Open **Tools → Git** in the Replit editor.
-2. Connect this project's repository to your intended GitHub repository. Initialize a repository first if needed.
-3. Review and stage your changes, enter a commit message, and choose **Commit**, then **Push**.
-4. In the GitHub repository, open **Settings → Pages** and set the source to **GitHub Actions**.
-5. Open **Actions → Publish static website to GitHub Pages → Run workflow**. Subsequent pushes to `main` deploy automatically.
-6. GitHub shows the actual published URL in the Pages settings and successful deployment.
+1. In the GitHub repository, open **Settings → Pages**.
+2. Select **Deploy from a branch**, choose `main` and `/docs`, then save.
+3. Build from the repository root:
 
-The included workflow builds only the static website. It does not start the template API server or require a database. If your default branch is not `main`, update the workflow's branch filter.
+   ```sh
+   PORT=26109 BASE_PATH=/ pnpm --filter @workspace/raffi-auto run build
+   ```
+
+4. Commit and push the updated source and `docs/` output. GitHub Pages republishes after each push; no Actions workflow is required.
+5. The current site URL is <https://skyvoio.github.io/raffi-auto/>.
+
+The `docs/` folder contains generated website files and must be committed for branch-based Pages publishing. It includes all six HTML pages and their static assets; it does not start the template API server or require a database.
 
 ## Before accepting customer submissions
 

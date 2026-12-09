@@ -36,7 +36,7 @@ export default defineConfig(async ({ command }) => {
     },
     root,
     build: {
-      outDir: path.resolve(root, 'dist/public'),
+      outDir: path.resolve(root, '../../docs'),
       emptyOutDir: true,
       rollupOptions: {
         input: Object.fromEntries(PAGES.map((p) => [p, path.resolve(root, `${p}.html`)])),

@@ -14,9 +14,9 @@ Static six-page marketing website for a family-owned automotive collision centre
 ## Run & Operate
 
 - `artifacts/raffi-auto: web` — managed workflow for the website preview
-- `PORT=26109 BASE_PATH=/ pnpm --filter @workspace/raffi-auto run build` — build the static website
+- `PORT=26109 BASE_PATH=/ pnpm --filter @workspace/raffi-auto run build` — build the static website into `docs/`
 - `pnpm run typecheck` — full typecheck across all packages
-- Website output: `artifacts/raffi-auto/dist/public/`
+- Website output for GitHub Pages: `docs/`
 - No runtime secrets or database are required for the website.
 
 ## Stack
@@ -34,7 +34,7 @@ Static six-page marketing website for a family-owned automotive collision centre
 
 ## Architecture decisions
 
-- Preserve a static-only architecture because the intended host is GitHub Pages.
+- Preserve a static-only architecture; GitHub Pages serves the committed build from `main /docs` without an Actions workflow.
 - Keep the 19 legacy photographs in the Photo Gallery's grayscale Shop Archive tab only. Homepage reviews must remain exact and sourced to the provided Google business profile.
 
 ## Product
