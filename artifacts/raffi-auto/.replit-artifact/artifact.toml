@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Raffi Auto Corp."
+description = "A static six-page collision centre website for Raffi Auto in Ajax, with estimates, gallery, family story, feedback and contact details, ready for GitHub Pages."
+version = "1.0.0"
+id = "artifacts/raffi-auto"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26109
+
+[services.development]
+run = "pnpm --filter @workspace/raffi-auto run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/raffi-auto", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/raffi-auto/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26109"
+BASE_PATH = "/"
